@@ -2,7 +2,7 @@
 
 > **Tagline:** Understand. Split. Pay in UPI.
 
-MDR Free Split is a client-side UPI calculator and split planner, with a source-linked guide library. It scans or accepts a merchant UPI QR, divides the bill into installments, estimates MDR, and opens each installment in the user's own UPI app.
+MDR Free Split is a client-side UPI calculator and split planner, with a source-linked guide library. It scans or accepts a merchant UPI QR, divides the bill into installments, estimates MDR under stated assumptions, and opens each installment in the user's own UPI app. Estimates are not merchant invoices or eligibility decisions.
 
 **Scope:** scan → calculate → redirect to a UPI app. The site does not collect funds, process payments, verify payments, store UPI PINs, or issue refunds. Payment happens directly between the payer and the merchant inside the UPI app.
 
@@ -12,7 +12,7 @@ MDR Free Split is a client-side UPI calculator and split planner, with a source-
 
 - **Merchant QR decoding**: camera scanning, QR image upload, or manual UPI ID entry. UPI URIs are parsed and validated before use.
 - **Strict split math**: the sum of installments must equal the bill amount to 0 paise.
-- **MDR guide**: compares the estimated MDR on a single payment against installments at or below the ₹2,000 threshold. The 0.4% base MDR and ₹300 cap information is shown with the "merchant pays MDR" caveat.
+- **MDR scenarios**: compare a modeled standard P2M estimate and category-specific assumptions. Per-payment rounding and important limitations are explained; actual charges depend on the merchant and provider.
 - **Local split plans**: plans are saved in `localStorage` for seven days; no account or backend is used.
 - **UPI app redirect**: each installment generates a standard `upi://pay` link with the merchant VPA, name, amount, and note. On mobile this opens the user's chosen UPI app; on desktop a QR code is shown.
 - **Plan summary**: users can copy the calculated plan. This is not a receipt or proof of payment.
@@ -20,7 +20,7 @@ MDR Free Split is a client-side UPI calculator and split planner, with a source-
 
 ## Editorial Content
 
-The site includes six long-form guides, an About page, a Contact page, a Privacy Policy, Terms of Use, a Disclaimer and a dedicated 404 screen.
+The site includes ten source-linked guides, an About page, a Contact page, a Privacy Policy, Terms of Use, a Disclaimer and a dedicated 404 screen.
 
 Canonical routes use clean URLs:
 
@@ -37,13 +37,13 @@ Canonical routes use clean URLs:
 /plan/<id>                Locally saved plan (noindex)
 ```
 
-Legacy `#/split` and `#/plan/<id>` links redirect to their clean equivalents. `vercel.json` rewrites deep links to `index.html` for the static SPA deployment.
+Legacy `#/split` and `#/plan/<id>` links redirect to their clean equivalents. `vercel.json` enables clean URLs and rewrites saved-plan links to the prerendered plan shell.
 
 ### Advertising
 
-Google AdSense is loaded dynamically **only on `/guides` and `/guides/<slug>`**. The calculator, saved-plan, home and legal screens do not load the advertising script. This is intentional: advertising should appear alongside original editorial content, never on tool or behavioral screens.
+The AdSense loader runs on `/guides` and `/guides/<slug>`. Optional switches for the homepage, calculator and saved-plan pages are disabled by default in `src/lib/adsense.ts`; legal pages do not load the script. AdSense Auto ads and placements depend on the publisher account and approval status.
 
-The AdSense account meta tag and `public/ads.txt` remain in place.
+The AdSense publisher ID embedded in the frontend is a public identifier, not a private credential. Do not put private API keys, passwords or service credentials in frontend code or `VITE_*` variables: frontend values are shipped to browsers. `public/ads.txt` should contain the publisher record required by the account.
 
 ---
 
@@ -93,7 +93,7 @@ npm run build
 npm run preview
 ```
 
-The dev server runs at `http://localhost:5173` by default.
+The dev server runs at `http://localhost:3000` by default.
 
 ---
 
@@ -103,7 +103,7 @@ The dev server runs at `http://localhost:5173` by default.
 | --- | --- |
 | `npm run dev` | Start the Vite dev server. |
 | `npm run lint` | Type-check with `tsc --noEmit`. |
-| `npm run build` | Build the production bundle into `dist/`. |
+| `npm run build` | Build the production bundle, prerender SEO pages, and regenerate the sitemap. |
 | `npm run preview` | Serve the production bundle locally. |
 
 ---
@@ -112,7 +112,7 @@ The dev server runs at `http://localhost:5173` by default.
 
 1. **Scan or enter merchant details**: scan a UPI QR with the camera, upload an image, or enter the merchant UPI ID manually.
 2. **Enter the bill amount**: the app estimates MDR on a single payment.
-3. **Configure the split**: choose 2–8 installments, a custom count, or custom amounts. Installments at or below ₹2,000 sit at the standard 0% base-MDR threshold.
+3. **Configure the split**: choose equal or custom installment amounts. Equal splits put any remaining paise in the final installment; custom amounts must sum to the bill.
 4. **Create the split plan**: the plan is saved locally in the browser for seven days.
 5. **Open an installment**: choose any installment and open it in a UPI app. The amount and merchant details are pre-filled.
 6. **Pay in the UPI app**: the user completes payment directly with the merchant. MDR Free Split receives no payment status.
@@ -121,80 +121,29 @@ The dev server runs at `http://localhost:5173` by default.
 
 ## Project Structure
 
-```text
-Split-upi/
-├── index.html                  # HTML shell, site metadata and static JSON-LD
-├── site.config.ts              # Canonical site URL
-├── vite.config.ts              # Vite, Tailwind, and site-URL substitution
-├── vercel.json                 # SPA deep-link rewrites
-├── public/
-│   ├── googlee1c80eb3c72a40ab.html  # Google Search Console verification — keep deployed
-│   ├── ads.txt
-│   ├── robots.txt
-│   └── sitemap.xml
-└── src/
-    ├── App.tsx                 # Route-to-page rendering and guide-only AdSense loading
-    ├── main.tsx                # React entry point
-    ├── types.ts                # SplitPlan, SplitItem, UPI and MDR types
-    ├── index.css               # Tailwind entry and theme utilities
-    ├── content/
-    │   ├── types.ts            # Content-block, guide and legal-document types
-    │   ├── guides.ts           # Six long-form guides, FAQs and sources
-    │   └── legal.ts            # Privacy, Terms and Disclaimer documents
-    ├── pages/
-    │   ├── GuidesPage.tsx
-    │   ├── GuidePage.tsx
-    │   ├── AboutPage.tsx
-    │   ├── ContactPage.tsx
-    │   ├── LegalPageView.tsx
-    │   └── NotFoundPage.tsx
-    ├── components/
-    │   ├── content/            # Article renderer, cards, breadcrumbs, calculator CTA
-    │   ├── Header.tsx
-    │   ├── Footer.tsx
-    │   ├── LandingPage.tsx
-    │   ├── CreateSplit.tsx     # QR scanning, amount entry, split configuration
-    │   ├── SplitPlanView.tsx   # Installment list and UPI app redirect
-    │   ├── CameraQRScanner.tsx
-    │   ├── UPITaxAdvisor.tsx   # MDR comparison guide
-    │   ├── UpiAppIcon.tsx      # UPI app brand marks
-    │   └── DisclaimerNotice.tsx
-    └── lib/
-        ├── adsense.ts
-        ├── routes.ts           # Clean-path parsing and legacy hash redirects
-        ├── seo.ts              # Per-page title, description, canonical and JSON-LD
-        ├── upi.ts              # UPI parsing, validation, INR formatting
-        ├── localStore.ts       # localStorage-backed split plans
-        └── qrDecoder.ts
-```
+- `src/components/`: homepage, QR scanner, calculators, and split-plan UI.
+- `src/content/`: guide articles, FAQs, legal copy, and shared content types.
+- `src/pages/`: guide, About, Contact, legal, and not-found pages.
+- `src/lib/`: routing, SEO, AdSense, QR decoding, UPI helpers, and local storage.
+- `scripts/prerender-seo.ts`: generates route-specific HTML, metadata, and the sitemap after the Vite build.
+- `public/`: static images, icons, `ads.txt`, `robots.txt`, and site-verification assets.
+- `site.config.ts`, `vite.config.ts`, and `vercel.json`: canonical site settings and build/deployment configuration.
 
 ---
 
 ## Deployment
 
-MDR Free Split is a static single-page app. `npm run build` runs Vite and then `scripts/prerender-seo.ts`, which emits `dist/` with route-specific HTML shells, canonical/social tags, JSON-LD, static fallback content and a regenerated sitemap. The live site runs on Vercel.
+The site is built as a static Vite app and deployed on Vercel. `npm run build` creates `dist/` and automatically runs the `postbuild` SEO step. That step prerenders route-specific HTML and metadata, then regenerates `dist/sitemap.xml` and `public/sitemap.xml` from the current route and guide definitions. Noindex calculator and saved-plan routes are intentionally excluded from the sitemap.
 
 Before deploying:
 
-- Confirm `SITE_URL` in `site.config.ts`, `index.html`, `public/robots.txt` and `public/sitemap.xml` match the deployment domain.
-- Keep `public/googlee1c80eb3c72a40ab.html` in the deployment. Google Search Console verification expects exactly:
+- Run `npm run lint` and `npm run build`.
+- If the domain changes, update `SITE_URL` in `site.config.ts` and keep canonical URLs, `public/robots.txt`, and the generated sitemap consistent.
+- Keep the required Google Search Console verification asset and `public/ads.txt` in the deployment. Verify both are reachable on the live domain; `ads.txt` must contain the publisher record configured in AdSense.
+- Confirm Vercel deploys the Vite output in `dist/`. `vercel.json` enables clean URLs, sets `noindex` headers for tool/plan routes, and rewrites saved-plan links to the prerendered plan shell.
+- Check the build output for the SEO-generation message and verify live `/sitemap.xml`, `/ads.txt`, a guide URL, and the Search Console verification URL after deployment.
 
-```text
-google-site-verification: googlee1c80eb3c72a40ab.html
-```
-
-- Confirm `vercel.json` is present. It enables `cleanUrls`, serves the prerendered route files, rewrites `/plan/<id>` to the plan shell, and returns `404.html` for unknown paths.
-- Confirm `public/ads.txt` still contains the correct publisher line.
-- Confirm the build log reports `SEO metadata written for ... routes` and no unresolved `%SITE_URL%` placeholder.
-
-After deployment, verify the verification file and a guide deep link directly:
-
-```text
-https://mdr-free-split.vercel.app/googlee1c80eb3c72a40ab.html
-https://mdr-free-split.vercel.app/guides/upi-mdr-in-2026
-```
-
-Then complete verification in Search Console.
+Search Console ownership verification and AdSense site approval are separate processes. A correct sitemap or `ads.txt` file does not guarantee AdSense approval.
 
 ---
 
