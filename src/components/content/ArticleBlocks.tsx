@@ -23,10 +23,10 @@ const calloutStyles = {
     body: 'text-amber-900/80'
   },
   tip: {
-    wrapper: 'border-emerald-200 bg-emerald-50',
-    icon: 'bg-white text-emerald-600 shadow-sm',
-    title: 'text-emerald-950',
-    body: 'text-emerald-900/80'
+    wrapper: 'border-green-200 bg-green-50',
+    icon: 'bg-white text-green-600 shadow-sm',
+    title: 'text-green-950',
+    body: 'text-green-900/80'
   }
 } as const;
 
@@ -139,7 +139,7 @@ export const ArticleBlocks = ({ blocks }: ArticleBlocksProps) => (
               <div className="overflow-x-auto">
                 <table className="min-w-full text-left text-sm">
                   {block.caption && (
-                    <caption className="caption-top border-b border-line-soft bg-lilac/60 px-4 py-3 text-left text-xs font-medium leading-5 text-muted">
+                    <caption className="caption-top border-b border-line-soft bg-cream/60 px-4 py-3 text-left text-xs font-medium leading-5 text-muted">
                       {block.caption}
                     </caption>
                   )}
@@ -160,7 +160,7 @@ export const ArticleBlocks = ({ blocks }: ArticleBlocksProps) => (
                     {block.rows.map((row, rowIndex) => (
                       <tr
                         key={rowIndex}
-                        className="border-t border-line-soft transition-colors hover:bg-lilac/50"
+                        className="border-t border-line-soft transition-colors hover:bg-cream/50"
                       >
                         {row.map((cell, cellIndex) => (
                           <td

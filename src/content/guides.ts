@@ -750,15 +750,16 @@ export const GUIDES: Guide[] = [
     title: 'How the MDR Free Split Calculator Works',
     metaTitle: 'How the MDR Free Split Calculator Works: Features and Limits',
     description:
-      'A transparent walkthrough of how MDR Free Split scans a merchant QR, calculates installments, opens UPI apps, stores plans locally and avoids collecting payments.',
+      'A transparent walkthrough of how MDR Free Split scans a merchant QR, rounds installments, estimates MDR, opens UPI apps and explains the limits of each calculator.',
     category: 'Using the tool',
     publishedAt: '2026-10-23',
-    updatedAt: '2026-10-23',
-    readingMinutes: 6,
+    updatedAt: '2026-12-17',
+    readingMinutes: 7,
     takeaways: [
       'The tool scans or decodes a merchant QR, calculates a split and opens a UPI payment intent.',
       'It does not hold funds, confirm payments, track settlement or issue refunds.',
       'Plans are stored only in your browser for seven days; there is no account.',
+      'Equal splits put any remaining paise into the final installment so the amounts add to the bill.',
       'MDR figures are estimates and may not reflect the merchant’s category, GST or provider fees.'
     ],
     blocks: [
@@ -805,15 +806,30 @@ export const GUIDES: Guide[] = [
         type: 'p',
         text: 'Those figures are estimates. The actual merchant MDR depends on the merchant’s classification (P2PM or P2M), category-specific rules, provider fees and GST. A QR code does not contain enough information for the calculator to determine all of that. The merchant’s settlement statement is the authoritative source.'
       },
+      { type: 'h2', text: 'How installment rounding works' },
+      {
+        type: 'p',
+        text: 'In equal-split mode, the planner rounds each of the first installments down to two decimal places and assigns the remaining paise to the final installment. It then estimates base MDR separately for each payment. For the standard P2M scenario, the model uses ₹0 at or below ₹2,000, 0.4% above ₹2,000 rounded to the nearest paise, and a ₹300 cap at ₹75,000 and above. The QR code does not tell the tool which merchant category or acquiring terms apply.'
+      },
       {
         type: 'table',
-        caption: 'Example: the calculator’s standard-rate arithmetic for a ₹6,000 bill.',
-        headers: ['Plan', 'Per payment', 'Base MDR estimate'],
+        caption: 'Illustration: a ₹10,000 bill split into three equal payments under the standard P2M model. Base MDR only; GST and provider charges are excluded.',
+        headers: ['Step', 'Payment amount', 'Base MDR estimate'],
         rows: [
-          ['One payment', '₹6,000', '₹24'],
-          ['Three payments', '₹2,000 each', '₹0'],
-          ['Six payments', '₹1,000 each', '₹0']
+          ['Single-payment comparison', '₹10,000.00', '₹40.00'],
+          ['Installment 1', '₹3,333.33', '₹13.33'],
+          ['Installment 2', '₹3,333.33', '₹13.33'],
+          ['Final installment (remainder)', '₹3,333.34', '₹13.33'],
+          ['Three-payment total', '₹10,000.00', '₹39.99']
         ]
+      },
+      {
+        type: 'p',
+        text: 'The one-paise difference in this illustration comes from rounding each payment separately. It is not a promise of savings or a reason to split a bill. A merchant must agree to part-payments, and the actual fee follows the merchant’s category and provider agreement.'
+      },
+      {
+        type: 'p',
+        text: 'The interactive MDR calculator uses a category selected by the user and can add a modeled 18% GST amount to base MDR. The small-merchant simulator estimates monthly receipts from average daily receipts and operating days, then applies the user-entered share of monthly collection attributed to payments above ₹2,000 to a standard-P2M comparison (0.4% base MDR plus modeled 18% GST). Its ₹1,00,000 monthly exemption is a scenario, not an eligibility decision. Neither tool can verify a merchant’s category, P2PM status, transaction history or actual tax treatment.'
       },
       { type: 'h2', text: 'Privacy and local storage' },
       {
@@ -850,8 +866,16 @@ export const GUIDES: Guide[] = [
         a: 'The plan file lives in your browser’s local storage. A link works only in the same browser profile that saved the plan. Use the copy-plan action to share the amounts as text instead.'
       },
       {
+        q: 'Why can the final installment differ by a paise?',
+        a: 'Equal mode rounds the earlier installments down to paise and places the remainder in the final installment, so the displayed amounts still add up to the original bill.'
+      },
+      {
+        q: 'Is the displayed MDR the merchant’s exact fee?',
+        a: 'No. It is a simplified estimate. The calculator cannot read the merchant’s category, acquiring agreement, provider fees or tax treatment from a QR code. Check the merchant’s settlement statement or provider for actual charges.'
+      },
+      {
         q: 'Does the site show ads on the calculator?',
-        a: 'Advertising is limited to editorial guide pages, not the calculator or plan screens. The site may still load basic resources from its hosting provider on every page.'
+        a: 'Fixed ad placements, when enabled, are outside the QR scanner and payment controls. AdSense Auto ads may also appear if enabled in the publisher account; Google determines their exact positions.'
       }
     ],
     sources: [

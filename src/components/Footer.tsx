@@ -181,7 +181,7 @@ export const Footer: React.FC = () => {
                 Standard P2M payments up to ₹2,000: 0% base MDR under the notified 2026 framework.
               </span>
               <span className="hidden h-3 w-px bg-white/15 sm:block" />
-              <div className="flex items-center gap-1 font-semibold text-emerald-400">
+              <div className="flex items-center gap-1 font-semibold text-green-400">
                 <CheckCircle2 className="h-3 w-3" />
                 <span>Zero PIN Stored</span>
               </div>

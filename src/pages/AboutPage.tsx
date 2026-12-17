@@ -102,37 +102,49 @@ export const AboutPage = () => {
   });
 
   return (
-    <div className="bg-lilac">
-      <section className="border-b border-line/60 bg-white">
+    <div className="bg-cream">
+      <section className="border-b border-line/60 bg-cream">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:px-8">
           <Breadcrumbs items={[{ label: 'About' }]} />
-          <div className="max-w-3xl">
-            <div className="kicker mb-4">About the project</div>
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
-              A clearer way to plan{' '}
-              <span className="text-brand-gradient">UPI payments.</span>
-            </h1>
-            <p className="mt-4 text-base leading-8 text-muted sm:text-lg">
-              MDR Free Split is an independent calculator and knowledge base. It
-              helps people understand the arithmetic behind a split and keeps the
-              actual payment in the safety of their own UPI app.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <UserRound className="h-3.5 w-3.5 text-brand" />
-                By Vamshi Polishetti
-              </span>
-              <span className="h-3 w-px bg-line" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-3.5 w-3.5 text-brand" />
-                Last updated 23 Oct 2026
-              </span>
-              <span className="h-3 w-px bg-line" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                Independent project
-              </span>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
+            <div className="max-w-3xl">
+              <div className="kicker mb-4">About the project</div>
+              <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">
+                A clearer way to plan{' '}
+                <span className="text-brand-gradient">UPI payments.</span>
+              </h1>
+              <p className="mt-4 text-base leading-8 text-muted sm:text-lg">
+                MDR Free Split is an independent calculator and knowledge base. It
+                helps people understand the arithmetic behind a split and keeps the
+                actual payment in the safety of their own UPI app.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <UserRound className="h-3.5 w-3.5 text-brand" />
+                  By Vamshi Polishetti
+                </span>
+                <span className="h-3 w-px bg-line" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarDays className="h-3.5 w-3.5 text-brand" />
+                  Last updated 23 Oct 2026
+                </span>
+                <span className="h-3 w-px bg-line" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-green-600" />
+                  Independent project
+                </span>
+              </div>
             </div>
+            <figure className="overflow-hidden rounded-3xl border border-line bg-white p-2 shadow-sm">
+              <img
+                src="/assets/03-why-we-created-this.webp"
+                alt="MDR Free Split was created to explain UPI transaction charges and make payment planning clearer."
+                width="658"
+                height="263"
+                loading="lazy"
+                className="h-auto w-full rounded-2xl"
+              />
+            </figure>
           </div>
         </div>
       </section>
@@ -142,7 +154,7 @@ export const AboutPage = () => {
           <article className="min-w-0 rounded-3xl border border-line bg-white p-5 shadow-[0_20px_60px_-45px_rgba(17,20,57,0.35)] sm:p-8">
             <ArticleBlocks blocks={aboutBlocks} />
 
-            <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-lilac/60 p-4 sm:flex-row sm:items-start sm:p-5">
+            <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-cream/60 p-4 sm:flex-row sm:items-start sm:p-5">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-gradient text-sm font-black text-white shadow-sm">
                 VP
               </span>

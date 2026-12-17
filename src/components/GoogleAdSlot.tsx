@@ -58,7 +58,7 @@ export const GoogleAdSlot: React.FC<GoogleAdSlotProps> = ({
 
   const renderBanner = () => (
     <div
-      className={`text-center p-6 sm:p-8 bg-lilac/50 border border-line rounded-2xl ${className}`}
+      className={`text-center p-6 sm:p-8 bg-cream/50 border border-line rounded-2xl ${className}`}
     >
       {isEnabled ? adSlot : <p className="text-xs text-muted-soft">Advertisement</p>}
     </div>
@@ -66,7 +66,7 @@ export const GoogleAdSlot: React.FC<GoogleAdSlotProps> = ({
 
   const renderCompact = () => (
     <div
-      className={`text-center p-3 sm:p-4 bg-lilac/50 border border-line rounded-xl ${className}`}
+      className={`text-center p-3 sm:p-4 bg-cream/50 border border-line rounded-xl ${className}`}
     >
       {isEnabled ? adSlot : <p className="text-xs text-muted-soft">Advertisement</p>}
     </div>

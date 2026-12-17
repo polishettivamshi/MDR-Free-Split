@@ -109,8 +109,8 @@ const GuideArticleContent = ({ guide }: GuideArticleContentProps) => {
     .slice(0, 2);
 
   return (
-    <div className="bg-lilac">
-      <section className="border-b border-line/60 bg-white">
+    <div className="bg-cream">
+      <section className="border-b border-line/60 bg-cream">
         <div className="mx-auto max-w-7xl px-4 pb-9 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:px-8">
           <Breadcrumbs
             items={[
@@ -124,11 +124,11 @@ const GuideArticleContent = ({ guide }: GuideArticleContentProps) => {
               <span className="rounded-full border border-brand-100 bg-brand-soft px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-dark">
                 {guide.category}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-line bg-lilac px-3 py-1 text-[10px] font-semibold text-muted">
+              <span className="inline-flex items-center gap-1 rounded-full border border-line bg-cream px-3 py-1 text-[10px] font-semibold text-muted">
                 <CalendarDays className="h-3 w-3" />
                 Updated {formatGuideDate(guide.updatedAt)}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-line bg-lilac px-3 py-1 text-[10px] font-semibold text-muted">
+              <span className="inline-flex items-center gap-1 rounded-full border border-line bg-cream px-3 py-1 text-[10px] font-semibold text-muted">
                 <Clock3 className="h-3 w-3" />
                 {guide.readingMinutes} min read
               </span>
@@ -163,7 +163,7 @@ const GuideArticleContent = ({ guide }: GuideArticleContentProps) => {
               </div>
               <span className="hidden h-4 w-px bg-line sm:block" aria-hidden="true" />
               <span className="inline-flex items-center gap-1.5 text-muted">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                <ShieldCheck className="h-3.5 w-3.5 text-green-500" />
                 Independent guide · Sources linked below
               </span>
             </div>
@@ -175,7 +175,7 @@ const GuideArticleContent = ({ guide }: GuideArticleContentProps) => {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-10">
           <article className="min-w-0">
             <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_20px_60px_-45px_rgba(17,20,57,0.35)] sm:p-8">
-              <details className="group mb-6 rounded-2xl border border-line bg-lilac/60 p-4 lg:hidden">
+              <details className="group mb-6 rounded-2xl border border-line bg-cream/60 p-4 lg:hidden">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-ink [&::-webkit-details-marker]:hidden">
                   <span>On this page</span>
                   <ChevronDown className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
@@ -238,7 +238,7 @@ const GuideArticleContent = ({ guide }: GuideArticleContentProps) => {
                   {guide.faqs.map((faq) => (
                     <details
                       key={faq.q}
-                      className="group overflow-hidden rounded-2xl border border-line bg-white transition-colors open:border-brand/20 open:bg-lilac/30"
+                      className="group overflow-hidden rounded-2xl border border-line bg-white transition-colors open:border-brand/20 open:bg-cream/30"
                     >
                       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-sm font-bold text-ink [&::-webkit-details-marker]:hidden sm:px-5">
                         <span>{faq.q}</span>
@@ -290,7 +290,7 @@ const GuideArticleContent = ({ guide }: GuideArticleContentProps) => {
                 </section>
               )}
 
-              <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-lilac/60 p-4 sm:flex-row sm:items-start sm:p-5">
+              <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-cream/60 p-4 sm:flex-row sm:items-start sm:p-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-gradient text-sm font-black text-white shadow-sm">
                   VP
                 </span>

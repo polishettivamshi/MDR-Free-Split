@@ -301,16 +301,16 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
         
         {/* Scan Success Banner */}
         {scanSuccessNotification && (
-          <div className="mb-6 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-900 flex flex-wrap items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+          <div className="mb-6 p-4 rounded-2xl bg-green-50/80 border border-green-200/80 text-green-900 flex flex-wrap items-start gap-4">
+            <div className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-5 h-5 text-green-600" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-wider text-green-700 bg-green-100 px-2 py-0.5 rounded-full">
                   Merchant Scanned
                 </span>
-                <span className="text-[10px] font-bold bg-white px-1.5 py-0.5 rounded text-emerald-600 border border-emerald-200">
+                <span className="text-[10px] font-bold bg-white px-1.5 py-0.5 rounded text-green-600 border border-green-200">
                   Auto-filled
                 </span>
               </div>
@@ -358,7 +358,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
           </div>
 
           {/* QR Method Tabs */}
-          <div className="flex p-1 bg-lilac border border-line rounded-2xl text-xs font-bold sm:flex-nowrap flex-wrap gap-1">
+          <div className="flex p-1 bg-cream border border-line rounded-2xl text-xs font-bold sm:flex-nowrap flex-wrap gap-1">
             {['scan', 'upload', 'manual'].map((method) => {
               const labels: Record<string, { icon: LucideIcon; label: string }> = {
                 scan: { icon: Camera, label: 'Scan Camera' },
@@ -504,7 +504,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
 
           {/* Decoded Merchant Info */}
           {parsedUPI.pa && (
-            <div className="mt-6 p-4 rounded-2xl bg-lilac border border-line">
+            <div className="mt-6 p-4 rounded-2xl bg-cream border border-line">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <Store className="w-4 h-4 text-brand" />
@@ -514,10 +514,10 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
                 </div>
                 <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
                   parsedUPI.isValid
-                    ? 'text-emerald-700 bg-emerald-100'
+                    ? 'text-green-700 bg-green-100'
                     : 'text-rose-700 bg-rose-100'
                 }`}>
-                  <ShieldCheck className={`w-3 h-3 ${parsedUPI.isValid ? 'text-emerald-600' : 'text-rose-500'}`} />
+                  <ShieldCheck className={`w-3 h-3 ${parsedUPI.isValid ? 'text-green-600' : 'text-rose-500'}`} />
                   {parsedUPI.isValid ? 'Valid UPI ID format' : 'Check UPI ID format'}
                 </span>
               </div>
@@ -584,7 +584,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
                 className={`text-xs font-semibold px-3.5 py-2 rounded-xl border transition-all cursor-pointer min-h-11 flex items-center justify-center ${
                   totalAmount === amt
                     ? 'bg-ink text-white border-ink shadow-md shadow-ink/15'
-                    : 'bg-white text-muted border-line hover:bg-lilac hover:border-brand/20'
+                    : 'bg-white text-muted border-line hover:bg-cream hover:border-brand/20'
                 }`}
               >
                 ₹{amt.toLocaleString('en-IN')}
@@ -596,11 +596,11 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
           <div className={`mt-6 p-5 rounded-2xl border transition-all duration-300 ${
             singleExceeds
               ? 'bg-amber-50 border-amber-200 text-amber-900'
-              : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+              : 'bg-green-50 border-green-200 text-green-900'
           }`}>
             <div className="flex items-start gap-3">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                singleExceeds ? 'bg-amber-500' : 'bg-emerald-600'
+                singleExceeds ? 'bg-amber-500' : 'bg-green-600'
               }`}>
                 <Percent className="w-5 h-5 text-white" />
               </div>
@@ -610,7 +610,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
                     MDR on a single payment
                   </span>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    singleExceeds ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
+                    singleExceeds ? 'bg-amber-100 text-amber-700' : 'bg-green-100 text-green-700'
                   }`}>
                     {singleExceeds ? 'MDR applies' : '0% MDR'}
                   </span>
@@ -622,11 +622,11 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
                 <p className="text-xs text-muted mt-2 leading-relaxed">
                   {singleExceeds ? (
                     <>
-                      Merchant transactions above ₹2,000 attract a base <strong>0.4% MDR</strong> (capped at ₹300 from ₹75,000). Each installment of ₹2,000 or less sits at or below the <strong className="text-emerald-600 font-bold">standard zero-MDR threshold</strong>. Confirm any part-payment arrangement with the merchant.
+                      Merchant transactions above ₹2,000 attract a base <strong>0.4% MDR</strong> (capped at ₹300 from ₹75,000). Each installment of ₹2,000 or less sits at or below the <strong className="text-green-600 font-bold">standard zero-MDR threshold</strong>. Confirm any part-payment arrangement with the merchant.
                     </>
                   ) : (
                     <>
-                      This amount is at or below the <strong className="text-emerald-600 font-bold">standard ₹2,000 zero-MDR threshold</strong> for eligible P2M payments. Category and GST rules may differ.
+                      This amount is at or below the <strong className="text-green-600 font-bold">standard ₹2,000 zero-MDR threshold</strong> for eligible P2M payments. Category and GST rules may differ.
                     </>
                   )}
                 </p>
@@ -698,7 +698,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
                 >
                   <span className="text-sm font-black">{count}x</span>
                   <span className={`text-[10px] font-bold ${
-                    numberOfPayments === count ? 'text-white/70' : isExempt ? 'text-emerald-600' : 'text-amber-600'
+                    numberOfPayments === count ? 'text-white/70' : isExempt ? 'text-green-600' : 'text-amber-600'
                   }`}>
                     {isExempt ? '0% MDR' : 'MDR'}
                   </span>
@@ -755,7 +755,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
             </div>
 
             {splitAmounts.length === 0 ? (
-              <div className="p-8 rounded-2xl bg-lilac/50 border border-dashed border-line text-center">
+              <div className="p-8 rounded-2xl bg-cream/50 border border-dashed border-line text-center">
                 <QrCode className="w-8 h-8 text-line mx-auto mb-3" />
                 <p className="text-sm font-bold text-muted mb-1">Enter amount to see breakdown</p>
                 <p className="text-xs text-muted">
@@ -783,7 +783,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
                               0.4% MDR
                             </span>
                           ) : (
-                            <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-0.5">
+                            <span className="text-[9px] font-bold text-green-600 bg-green-50 border border-green-100 px-2 py-0.5 rounded-full flex items-center gap-0.5">
                               <CheckCircle2 className="w-3 h-3" /> 0% MDR
                             </span>
                           )}
@@ -807,7 +807,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
                       ) : (
                         <span className="text-sm font-black text-ink block">{formatINR(amt)}</span>
                       )}
-                      <span className={`text-[9px] font-bold ${exceedsThreshold ? 'text-amber-700' : 'text-emerald-700'}`}>
+                      <span className={`text-[9px] font-bold ${exceedsThreshold ? 'text-amber-700' : 'text-green-700'}`}>
                         MDR: {exceedsThreshold ? `0.4% (${formatINR(instTax)})` : '₹0.00 (0%)'}
                       </span>
                     </div>
@@ -819,7 +819,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
             {/* Sum Bar */}
             <div className={`mt-6 p-4 rounded-2xl border transition-all duration-300 ${
               isSplitValid
-                ? 'bg-emerald-50 border-emerald-200'
+                ? 'bg-green-50 border-green-200'
                 : 'bg-amber-50 border-amber-200'
             }`}>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-bold">
@@ -832,7 +832,7 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
                 </div>
                 <div>
                   <span className="text-muted">Remaining:</span>
-                  <span className={`font-black ${remainingDifference === 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
+                  <span className={`font-black ${remainingDifference === 0 ? 'text-green-700' : 'text-amber-700'}`}>
                     {formatINR(remainingDifference)}
                   </span>
                 </div>
@@ -844,9 +844,9 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
           </div>
 
           {/* Next step */}
-          <div className="mt-6 p-4 rounded-2xl bg-lilac border border-line">
+          <div className="mt-6 p-4 rounded-2xl bg-cream border border-line">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-green-100 text-green-600 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
@@ -911,21 +911,21 @@ export const CreateSplit: React.FC<CreateSplitProps> = ({ onPlanCreated }) => {
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-line bg-lilac/60 p-4">
+          <div className="rounded-2xl border border-line bg-cream/60 p-4">
             <h3 className="text-sm font-bold text-ink">1. Check the merchant</h3>
             <p className="mt-1.5 text-xs leading-6 text-muted">
               Use the QR code shown at the counter or supplied by the merchant.
               Confirm the UPI ID and the total before creating a plan.
             </p>
           </div>
-          <div className="rounded-2xl border border-line bg-lilac/60 p-4">
+          <div className="rounded-2xl border border-line bg-cream/60 p-4">
             <h3 className="text-sm font-bold text-ink">2. Treat the MDR as an estimate</h3>
             <p className="mt-1.5 text-xs leading-6 text-muted">
               Category rates, GST and provider terms can differ. The standard
               figures shown here are not a merchant settlement statement.
             </p>
           </div>
-          <div className="rounded-2xl border border-line bg-lilac/60 p-4">
+          <div className="rounded-2xl border border-line bg-cream/60 p-4">
             <h3 className="text-sm font-bold text-ink">3. Pay in your own app</h3>
             <p className="mt-1.5 text-xs leading-6 text-muted">
               Open each installment in PhonePe, Google Pay, Paytm, BHIM or another

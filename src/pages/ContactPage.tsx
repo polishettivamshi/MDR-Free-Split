@@ -43,8 +43,8 @@ export const ContactPage = () => {
   });
 
   return (
-    <div className="bg-lilac">
-      <section className="border-b border-line/60 bg-white">
+    <div className="bg-cream">
+      <section className="border-b border-line/60 bg-cream">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:px-8">
           <Breadcrumbs items={[{ label: 'Contact' }]} />
           <div className="max-w-3xl">
@@ -87,7 +87,7 @@ export const ContactPage = () => {
                 href="tel:+919000859695"
                 className="group rounded-3xl border border-line bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand/20 hover:shadow-lg sm:p-6"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-lilac text-brand">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-cream text-brand">
                   <Phone className="h-5 w-5" />
                 </span>
                 <h2 className="mt-4 text-sm font-bold text-ink group-hover:text-brand-dark">
@@ -110,13 +110,13 @@ export const ContactPage = () => {
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div>
                   <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
                     We can usually help with
                   </h3>
                   <ul className="mt-3 space-y-2.5">
                     {canHelp.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-xs leading-5 text-muted">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-green-400" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -146,7 +146,7 @@ export const ContactPage = () => {
 
             <section className="rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-7">
               <h2 className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
-                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                <ShieldCheck className="h-4 w-4 text-green-500" />
                 Never send authentication secrets
               </h2>
               <p className="mt-2 text-sm leading-7 text-muted">

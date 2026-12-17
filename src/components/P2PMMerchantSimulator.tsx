@@ -10,7 +10,7 @@ import { formatINR } from '../lib/upi';
 export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ className = '' }) => {
   const [dailyAverage, setDailyAverage] = useState<string>('3000');
   const [workingDays, setWorkingDays] = useState<number>(30);
-  const [percentAboveThreshold, setPercentAboveThreshold] = useState<number>(30); // percentage of transactions > 2000
+  const [percentAboveThreshold, setPercentAboveThreshold] = useState<number>(30); // share of monthly collection attributed to payments > ₹2,000
 
   const dailyNum = useMemo(() => {
     const val = parseFloat(dailyAverage.replace(/[^0-9.]/g, ''));
@@ -43,8 +43,8 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
     <div className={`rounded-3xl border border-line bg-white p-5 sm:p-8 shadow-[0_20px_60px_-40px_rgba(17,20,57,0.35)] ${className}`}>
       {/* Title */}
       <div className="border-b border-line pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2">
-          <Store className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 border border-green-200 text-green-800 text-xs font-bold uppercase tracking-wider mb-2">
+          <Store className="w-3.5 h-3.5 text-green-600" />
           <span>Small Merchant Tool</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
@@ -73,7 +73,7 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
                 value={dailyAverage}
                 onChange={(e) => setDailyAverage(e.target.value)}
                 placeholder="3000"
-                className="w-full pl-10 pr-4 py-3.5 text-2xl font-black text-ink rounded-2xl border-2 border-line bg-lilac/40 focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all"
+                className="w-full pl-10 pr-4 py-3.5 text-2xl font-black text-ink rounded-2xl border-2 border-line bg-cream/40 focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all"
               />
             </div>
 
@@ -90,7 +90,7 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
                   key={p.label}
                   type="button"
                   onClick={() => setDailyAverage(p.val)}
-                  className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-lilac border border-line text-muted hover:border-brand/30 hover:text-ink transition-all cursor-pointer"
+                  className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-cream border border-line text-muted hover:border-brand/30 hover:text-ink transition-all cursor-pointer"
                 >
                   {p.label}
                 </button>
@@ -123,13 +123,13 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
             </div>
           </div>
 
-          {/* Percentage of payments > ₹2000 */}
+          {/* Share of monthly collection above the threshold */}
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-xs font-bold text-ink uppercase tracking-wider">
-                Transactions Above ₹2,000 Threshold
+                Monthly Volume Above ₹2,000
               </label>
-              <span className="text-xs font-bold text-ink bg-lilac px-2.5 py-0.5 rounded-full border border-line">
+              <span className="text-xs font-bold text-ink bg-cream px-2.5 py-0.5 rounded-full border border-line">
                 {percentAboveThreshold}% of total volume
               </span>
             </div>
@@ -143,7 +143,7 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
               className="w-full accent-brand cursor-pointer"
             />
             <p className="text-[11px] text-muted mt-1">
-              For grocery stores, most payments are under ₹2,000. For apparel or electronics, high-value payments form 60-80% of volume.
+              Estimate the share of monthly UPI value from payments above ₹2,000 (not the share by transaction count). This is a scenario, not transaction-level data.
             </p>
           </div>
         </div>
@@ -152,8 +152,8 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
         <div className="lg:col-span-5 space-y-4">
           <div className={`p-6 rounded-3xl border relative overflow-hidden transition-all ${
             isExemptP2PM
-              ? 'bg-linear-to-br from-emerald-950 via-[#06241a] to-emerald-900 border-emerald-800 text-white'
-              : 'bg-linear-to-br from-[#111439] via-[#1a1f4b] to-[#251f47] border-line text-white'
+              ? 'bg-linear-to-br from-green-950 via-[#052814] to-green-900 border-green-800 text-white'
+              : 'bg-linear-to-br from-[#171717] via-[#27211b] to-[#171717] border-line text-white'
           }`}>
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-white/60">
@@ -161,7 +161,7 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
               </span>
               <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full ${
                 isExemptP2PM
-                  ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/30'
+                  ? 'bg-green-500 text-white shadow-sm shadow-green-500/30'
                   : 'bg-amber-500 text-ink shadow-sm'
               }`}>
                 {isExemptP2PM ? 'P2PM Tier: 0% MDR' : 'P2M Standard Tier'}
@@ -185,7 +185,7 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
               </div>
               <div className="flex items-center justify-between text-xs">
                 <span className="text-white/70">Ceiling Utilization:</span>
-                <span className={`font-bold ${monthlyCollection > 100000 ? 'text-amber-300' : 'text-emerald-300'}`}>
+                <span className={`font-bold ${monthlyCollection > 100000 ? 'text-amber-300' : 'text-green-300'}`}>
                   {((monthlyCollection / 100000) * 100).toFixed(0)}%
                 </span>
               </div>
@@ -208,7 +208,7 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
             <div className="mt-4 pt-3 border-t border-white/10 flex items-start gap-2 text-xs text-white/80">
               {isExemptP2PM ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
                   <span>
                     Your monthly receipts are within the ₹1 Lakh limit. Under NPCI rules for small merchants, you remain eligible for 0% MDR.
                   </span>
@@ -225,7 +225,7 @@ export const P2PMMerchantSimulator: React.FC<{ className?: string }> = ({ classN
           </div>
 
           {/* Quick link to relevant guide */}
-          <div className="p-4 rounded-2xl bg-lilac/70 border border-line flex items-center justify-between text-xs">
+          <div className="p-4 rounded-2xl bg-cream/70 border border-line flex items-center justify-between text-xs">
             <span className="font-medium text-ink">Read full P2PM &amp; P2M rules guide</span>
             <a
               href="/guides/upi-mdr-small-merchants"

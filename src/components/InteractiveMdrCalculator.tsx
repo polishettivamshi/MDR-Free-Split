@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import {
-  Calculator,
   CheckCircle2,
   TrendingDown,
   Info,
@@ -211,14 +210,20 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-line pb-6">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft border border-brand/20 text-brand-dark text-xs font-bold uppercase tracking-wider mb-2">
-            <Calculator className="w-3.5 h-3.5 text-brand" />
+            <img
+              src="/assets/07-mdr-calculator.webp"
+              alt=""
+              width="28"
+              height="28"
+              className="h-7 w-7 object-contain"
+            />
             <span>Interactive Calculator</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
             UPI MDR &amp; Split Simulator (2026)
           </h2>
           <p className="text-sm text-muted mt-1">
-            Simulate exact base MDR, 18% GST and split installment savings for any transaction.
+            Compare estimated base MDR and optional GST across category and installment scenarios.
           </p>
         </div>
 
@@ -236,7 +241,7 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
 
       {/* Collapsible Rules Explainer */}
       {showExplanation && (
-        <div className="mt-6 p-5 rounded-2xl bg-lilac/80 border border-brand/20 text-xs sm:text-sm text-ink leading-relaxed space-y-2 animate-in fade-in duration-200">
+        <div className="mt-6 p-5 rounded-2xl bg-cream/80 border border-brand/20 text-xs sm:text-sm text-ink leading-relaxed space-y-2 animate-in fade-in duration-200">
           <div className="flex items-center gap-2 font-bold text-brand-dark">
             <Info className="w-4 h-4 text-brand" />
             <span>Official 2026 Framework Principles:</span>
@@ -271,7 +276,7 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
                 placeholder="6000"
-                className="w-full pl-10 pr-4 py-3.5 text-2xl font-black text-ink rounded-2xl border-2 border-line bg-lilac/40 focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all"
+                className="w-full pl-10 pr-4 py-3.5 text-2xl font-black text-ink rounded-2xl border-2 border-line bg-cream/40 focus:bg-white focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all"
               />
               {amount > 0 && (
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-muted bg-white px-2.5 py-1 rounded-lg border border-line">
@@ -291,7 +296,7 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
                   className={`text-xs font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                     amount === preset
                       ? 'bg-ink text-white shadow-sm'
-                      : 'bg-lilac border border-line text-muted hover:border-brand/30 hover:text-ink'
+                      : 'bg-cream border border-line text-muted hover:border-brand/30 hover:text-ink'
                   }`}
                 >
                   ₹{preset.toLocaleString('en-IN')}
@@ -317,11 +322,11 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
                     className={`flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                       isSelected
                         ? 'border-brand bg-brand-soft/50 ring-2 ring-brand/20 shadow-sm'
-                        : 'border-line bg-white hover:border-brand/30 hover:bg-lilac/30'
+                        : 'border-line bg-white hover:border-brand/30 hover:bg-cream/30'
                     }`}
                   >
                     <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                      isSelected ? 'bg-brand text-white' : 'bg-lilac text-muted'
+                      isSelected ? 'bg-brand text-white' : 'bg-cream text-muted'
                     }`}>
                       <Icon className="w-4 h-4" />
                     </div>
@@ -338,7 +343,7 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
           </div>
 
           {/* GST Toggle */}
-          <div className="flex items-center justify-between p-4 rounded-2xl bg-lilac/60 border border-line">
+          <div className="flex items-center justify-between p-4 rounded-2xl bg-cream/60 border border-line">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-ink">Include 18% GST on MDR</span>
               <span className="text-[10px] text-muted">(Standard on bank invoices)</span>
@@ -372,7 +377,7 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
                 </span>
                 <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
                   singleResult.baseMdr === 0
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                    ? 'bg-green-500/20 text-green-300 border border-green-500/30'
                     : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
                 }`}>
                   {singleResult.baseMdr === 0 ? '0% MDR Zero Fee' : `${singleResult.effectiveRate}% Effective`}
@@ -397,7 +402,7 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
 
               <div className="mt-4 pt-3 border-t border-white/10 flex items-start gap-2 text-xs text-white/70">
                 {singleResult.baseMdr === 0 ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
                 ) : (
                   <Info className="w-4 h-4 text-brand-300 shrink-0 mt-0.5" />
                 )}
@@ -407,7 +412,7 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
           </div>
 
           {/* Split Installment Comparison */}
-          <div className="p-5 rounded-3xl border border-line bg-lilac/40 space-y-3">
+          <div className="p-5 rounded-3xl border border-line bg-cream/40 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-ink uppercase tracking-wider flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-brand" />
@@ -428,7 +433,7 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-ink">{sim.label}</span>
                         {sim.allUnderThreshold && (
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                          <span className="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full border border-green-200">
                             0% Threshold
                           </span>
                         )}
@@ -439,11 +444,11 @@ export const InteractiveMdrCalculator: React.FC<{ className?: string }> = ({ cla
                     </div>
 
                     <div className="text-right">
-                      <span className={`text-sm font-black ${isZero ? 'text-emerald-600' : 'text-ink'}`}>
+                      <span className={`text-sm font-black ${isZero ? 'text-green-600' : 'text-ink'}`}>
                         ₹{sim.total.toFixed(2)}
                       </span>
                       {sim.difference > 0 && (
-                        <p className="text-[10px] font-bold text-emerald-600 mt-0.5 flex items-center justify-end gap-0.5">
+                        <p className="text-[10px] font-bold text-green-600 mt-0.5 flex items-center justify-end gap-0.5">
                           <TrendingDown className="w-3 h-3" />
                           -₹{sim.difference.toFixed(2)} MDR
                         </p>

@@ -20,7 +20,7 @@ export const NotFoundPage = ({
   });
 
   return (
-    <div className="bg-lilac">
+    <div className="bg-cream">
       <div className="mx-auto flex max-w-3xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-24">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
           <SearchX className="h-7 w-7" />

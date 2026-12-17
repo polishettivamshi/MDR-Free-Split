@@ -64,7 +64,7 @@ export const PageAdZone: React.FC<PageAdZoneProps> = ({
 
   return (
     <aside
-      className={`bg-lilac/50 border border-line ${radius} ${padding} ${className}`}
+      className={`bg-cream/50 border border-line ${radius} ${padding} ${className}`}
       aria-label="Advertisement"
     >
       <p className="mb-2 text-center text-[10px] font-bold uppercase tracking-wider text-muted-soft">
