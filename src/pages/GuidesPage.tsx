@@ -39,8 +39,8 @@ export const GuidesPage = () => {
   });
 
   return (
-    <div className="bg-lilac">
-      <section className="relative overflow-hidden border-b border-line/60 bg-white">
+    <div className="bg-cream">
+      <section className="relative overflow-hidden border-b border-line/60 bg-cream">
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
@@ -91,7 +91,7 @@ export const GuidesPage = () => {
         </div>
       </section>
 
-      <section className="border-y border-line/60 bg-white">
+      <section className="border-y border-line/60 bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-12">
             <div>
@@ -111,7 +111,7 @@ export const GuidesPage = () => {
                   return (
                     <div
                       key={standard.title}
-                      className="rounded-2xl border border-line bg-lilac/60 p-4"
+                      className="rounded-2xl border border-line bg-cream/60 p-4"
                     >
                       <Icon className="h-4 w-4 text-brand" />
                       <h3 className="mt-3 text-sm font-bold text-ink">

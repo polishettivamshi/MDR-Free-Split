@@ -19,8 +19,8 @@ export const LegalPageView = ({ doc }: LegalPageViewProps) => {
   });
 
   return (
-    <div className="bg-lilac">
-      <section className="border-b border-line/60 bg-white">
+    <div className="bg-cream">
+      <section className="border-b border-line/60 bg-cream">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:px-8">
           <Breadcrumbs items={[{ label: doc.title }]} />
           <div className="max-w-3xl">

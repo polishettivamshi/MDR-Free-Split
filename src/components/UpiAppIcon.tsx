@@ -83,7 +83,7 @@ export const UpiAppIcon: React.FC<UpiAppIconProps> = ({
         />
       </span>
       {showBadge && (
-        <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+        <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-green-500" />
       )}
     </span>
   );

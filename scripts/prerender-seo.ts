@@ -547,20 +547,30 @@ function renderBlocks(blocks: ContentBlock[]): string {
 
 const fallbackStyle = `
     <style id="seo-fallback-style">
-      #seo-fallback { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; color: #111439; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.7; }
-      #seo-fallback .fallback-brand { display: inline-block; margin-bottom: 28px; color: #111439; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+      html, body { background: #FFF5E6; }
+      html.js-enabled #seo-fallback { display: none; }
+      #app-loading { display: none; }
+      html.js-enabled #app-loading { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #171717; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      #app-loading .loading-brand { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+      #app-loading .loading-brand strong { color: #CC5500; }
+      #app-loading .loading-copy { color: #525252; font-size: 14px; }
+      #app-loading .loading-indicator { width: 24px; height: 24px; border: 3px solid #f1d8bd; border-top-color: #CC5500; border-radius: 50%; animation: app-loading-spin 0.8s linear infinite; }
+      @keyframes app-loading-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #app-loading .loading-indicator { animation: none; } }
+      #seo-fallback { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; color: #171717; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.7; }
+      #seo-fallback .fallback-brand { display: inline-block; margin-bottom: 28px; color: #171717; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
       #seo-fallback h1 { margin: 0 0 16px; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
       #seo-fallback h2 { margin: 32px 0 10px; font-size: 1.4rem; font-weight: 800; line-height: 1.25; }
       #seo-fallback h3 { margin: 24px 0 8px; font-size: 1.1rem; font-weight: 800; }
       #seo-fallback p, #seo-fallback li { color: #4b5563; }
-      #seo-fallback a { color: #5b4bdb; }
+      #seo-fallback a { color: #CC5500; }
       #seo-fallback ul, #seo-fallback ol { padding-left: 1.2rem; }
       #seo-fallback li { margin: 6px 0; }
-      #seo-fallback .fallback-callout { margin: 18px 0; border-left: 3px solid #8b5cf6; border-radius: 0 12px 12px 0; background: #f5f3ff; padding: 12px 16px; }
+      #seo-fallback .fallback-callout { margin: 18px 0; border-left: 3px solid #16A34A; border-radius: 0 12px 12px 0; background: #fffaf3; padding: 12px 16px; }
       #seo-fallback .fallback-callout p { margin: 6px 0 0; }
       #seo-fallback table { width: 100%; margin: 14px 0; border-collapse: collapse; font-size: 0.92rem; }
       #seo-fallback th, #seo-fallback td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
-      #seo-fallback th { background: #f8f7ff; color: #111439; }
+      #seo-fallback th { background: #fffaf3; color: #171717; }
       #seo-fallback figcaption { margin-top: 6px; color: #6b7280; font-size: 0.8rem; }
       #seo-fallback .fallback-note { color: #6b7280; font-size: 0.85rem; }
     </style>`;
@@ -731,7 +741,7 @@ function writeRoute(route: RouteDefinition): void {
   html = html.replace('</head>', `${fallbackStyle}\n  </head>`);
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root">${renderFallback(route)}</div>`
+    `<div id="root"><div id="app-loading" role="status" aria-label="Loading MDR Free Split"><span class="loading-brand">MDR <strong>Free Split</strong></span><span class="loading-copy">Preparing your UPI tools...</span><span class="loading-indicator" aria-hidden="true"></span></div>${renderFallback(route)}</div>`
   );
 
   const target = path.join(distDir, route.output);

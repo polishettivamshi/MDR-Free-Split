@@ -64,7 +64,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
       className={`sticky top-0 z-50 border-b ${
         scrolled
           ? 'bg-white/90 shadow-[0_8px_30px_-24px_rgba(17,20,57,0.35)] backdrop-blur-xl border-line'
-          : 'bg-lilac/85 border-line-soft/70 backdrop-blur-xl'
+          : 'bg-cream/85 border-line-soft/70 backdrop-blur-xl'
       } transition-all duration-300`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -154,7 +154,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-line bg-lilac/95 px-4 pb-6 pt-3 shadow-xl backdrop-blur-xl lg:hidden"
+          className="border-t border-line bg-cream/95 px-4 pb-6 pt-3 shadow-xl backdrop-blur-xl lg:hidden"
         >
           <div className="space-y-1">
             {NAV_LINKS.map((link) => {

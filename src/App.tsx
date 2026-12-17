@@ -119,7 +119,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-lilac font-sans text-ink">
+    <div className="flex min-h-screen flex-col bg-cream font-sans text-ink">
       <Header currentPath={routeToPath(route)} />
 
       <main className="flex-1">{renderPage()}</main>

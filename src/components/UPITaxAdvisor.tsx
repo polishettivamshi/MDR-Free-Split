@@ -165,14 +165,14 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
     <>
       <div className={`rounded-2xl border transition-all duration-300 ${
         taxCalculation.isFullyExempt 
-          ? 'bg-linear-to-br from-emerald-500/5 via-teal-500/5 to-emerald-500/10 border-emerald-300/80 shadow-xs'
+          ? 'bg-linear-to-br from-green-500/5 via-green-500/5 to-green-500/10 border-green-300/80 shadow-xs'
           : 'bg-linear-to-br from-amber-500/5 via-orange-500/5 to-amber-500/10 border-amber-300/80 shadow-xs'
       } ${className}`}>
       <div className="p-4 sm:p-5 border-b border-line/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${
             taxCalculation.isFullyExempt 
-              ? 'bg-emerald-600 text-white' 
+              ? 'bg-green-600 text-white'
               : 'bg-amber-500 text-white'
           }`}>
             {taxCalculation.isFullyExempt ? (
@@ -191,7 +191,7 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
               </span>
             </div>
             <p className="text-xs text-muted mt-0.5">
-              Standard framework check: transactions ≤ {formatINR(threshold)} sit at the <strong className="text-emerald-700">0% base-MDR threshold</strong>.
+              Standard framework check: transactions ≤ {formatINR(threshold)} sit at the <strong className="text-green-700">0% base-MDR threshold</strong>.
             </p>
             <p className="text-[11px] font-semibold text-amber-700 mt-1">
               Notified 2026 rate model · NPCI has deferred the start date
@@ -213,20 +213,20 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
 
       <div className="p-4 sm:p-5 space-y-4">
         {taxCalculation.isFullyExempt ? (
-          <div className="p-3.5 rounded-xl bg-emerald-100/70 border border-emerald-300 text-emerald-950 flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-xl bg-green-100/70 border border-green-300 text-green-950 flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
             <div className="flex-1 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-1">
-                <span className="font-black text-emerald-900 uppercase tracking-wider text-[11px]">
+                <span className="font-black text-green-900 uppercase tracking-wider text-[11px]">
                   All installments are at or below the threshold
                 </span>
                 {taxCalculation.taxSaved > 0 && (
-                  <span className="font-extrabold text-emerald-800 bg-white/90 px-2 py-0.5 rounded-md border border-emerald-300 shadow-2xs">
+                  <span className="font-extrabold text-green-800 bg-white/90 px-2 py-0.5 rounded-md border border-green-300 shadow-2xs">
                     Est. merchant MDR avoided {formatINR(taxCalculation.taxSaved)}
                   </span>
                 )}
               </div>
-              <p className="text-emerald-800/90 mt-1 leading-relaxed">
+              <p className="text-green-800/90 mt-1 leading-relaxed">
                 By splitting this {formatINR(totalAmount)} bill into <strong>{numberOfPayments} installments</strong>, every installment is at or below the <strong>{formatINR(threshold)}</strong> threshold. The estimated MDR on these installments is <strong>₹0.00</strong>. MDR, where applicable, is paid by the merchant.
               </p>
             </div>
@@ -280,12 +280,12 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
                     isCurrent
                       ? 'bg-ink text-white border-ink shadow-md ring-2 ring-brand/25 scale-[1.02]'
                       : opt.isExempt
-                        ? 'bg-white hover:bg-emerald-50/50 border-emerald-300 text-ink-soft hover:border-emerald-400'
+                        ? 'bg-white hover:bg-green-50/50 border-green-300 text-ink-soft hover:border-green-400'
                         : 'bg-white hover:bg-amber-50/50 border-line text-ink-soft hover:border-amber-300'
                   }`}
                 >
                   {isRecommended && !isCurrent && (
-                    <span className="absolute -top-2 left-2 text-[9px] font-black uppercase tracking-wider bg-emerald-600 text-white px-1.5 py-0.2 rounded-full shadow-2xs">
+                    <span className="absolute -top-2 left-2 text-[9px] font-black uppercase tracking-wider bg-green-600 text-white px-1.5 py-0.2 rounded-full shadow-2xs">
                       Lowest-MDR option
                     </span>
                   )}
@@ -296,7 +296,7 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
                     </span>
                     {opt.isExempt ? (
                       <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${
-                        isCurrent ? 'bg-emerald-400/20 text-emerald-200 border border-emerald-300/30' : 'bg-emerald-100 text-emerald-800'
+                        isCurrent ? 'bg-green-400/20 text-green-200 border border-green-300/30' : 'bg-green-100 text-green-800'
                       }`}>
                         0% MDR
                       </span>
@@ -316,8 +316,8 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
 
                   <div className={`text-[11px] mt-1.5 font-semibold ${
                     isCurrent 
-                      ? opt.isExempt ? 'text-emerald-200 font-bold' : 'text-amber-200'
-                      : opt.isExempt ? 'text-emerald-700' : 'text-muted'
+                      ? opt.isExempt ? 'text-green-200 font-bold' : 'text-amber-200'
+                      : opt.isExempt ? 'text-green-700' : 'text-muted'
                   }`}>
                     {opt.isExempt ? (
                       opt.savingsVsFull > 0 ? `Est. merchant MDR avoided ${formatINR(opt.savingsVsFull)}` : '0% MDR'
@@ -344,7 +344,7 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
                 className={`px-3 py-2 rounded-lg border text-xs flex items-center justify-between ${
                   item.exceedsThreshold
                     ? 'bg-amber-50/70 border-amber-200 text-amber-950'
-                    : 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
+                    : 'bg-green-50/70 border-green-200 text-green-950'
                 }`}
               >
                 <div>
@@ -361,7 +361,7 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
                       MDR: {formatINR(item.taxAmount)}
                     </span>
                   ) : (
-                    <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-0.5">
+                    <span className="text-[10px] font-bold text-green-700 flex items-center gap-0.5">
                       <CheckCircle2 className="w-3 h-3" /> 0% MDR
                     </span>
                   )}
@@ -394,7 +394,7 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
               <button
                 type="button"
                 onClick={() => setShowDetailsModal(false)}
-                className="min-w-11 min-h-11 shrink-0 rounded-full text-muted-soft hover:text-ink-soft hover:bg-lilac flex items-center justify-center transition-colors cursor-pointer text-sm font-bold"
+                className="min-w-11 min-h-11 shrink-0 rounded-full text-muted-soft hover:text-ink-soft hover:bg-cream flex items-center justify-center transition-colors cursor-pointer text-sm font-bold"
                 aria-label="Close MDR rules"
               >
                 ✕
@@ -409,14 +409,14 @@ export const UPITaxAdvisor: React.FC<UPITaxAdvisorProps> = ({
                 estimates the notified structure; confirm the current start date
                 with NPCI or your payment provider.
               </p>
-              <div className="p-3 rounded-xl bg-lilac border border-line space-y-2">
+              <div className="p-3 rounded-xl bg-cream border border-line space-y-2">
                 <div className="flex flex-col min-[360px]:flex-row min-[360px]:items-center min-[360px]:justify-between gap-1.5 pb-2 border-b border-line">
                   <span className="font-bold text-muted">UPI Exemption Threshold:</span>
-                  <span className="font-mono font-black text-emerald-700">₹2,000.00</span>
+                  <span className="font-mono font-black text-green-700">₹2,000.00</span>
                 </div>
                 <div className="flex flex-col min-[360px]:flex-row min-[360px]:items-center min-[360px]:justify-between gap-1.5 pb-2 border-b border-line">
                   <span className="font-bold text-muted">Transactions ≤ ₹2,000:</span>
-                  <span className="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">0% base MDR</span>
+                  <span className="font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded border border-green-200">0% base MDR</span>
                 </div>
                 <div className="flex flex-col min-[360px]:flex-row min-[360px]:items-center min-[360px]:justify-between gap-1.5 pb-2 border-b border-line">
                   <span className="font-bold text-muted">MDR (&gt; ₹2,000):</span>

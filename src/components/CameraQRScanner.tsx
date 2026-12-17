@@ -355,7 +355,7 @@ export const CameraQRScanner: React.FC<CameraQRScannerProps> = ({
           <div>
             <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
               UPI Merchant Scanner
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
             </h3>
             <p className="text-[11px] text-white/50">Point at counter QR or UPI soundbox QR</p>
           </div>
@@ -400,7 +400,7 @@ export const CameraQRScanner: React.FC<CameraQRScannerProps> = ({
       </div>
 
       {/* Main Viewfinder Frame */}
-      <div className="relative aspect-square sm:aspect-4/3 max-h-95 w-full bg-[#080a18] flex items-center justify-center overflow-hidden">
+      <div className="relative aspect-square sm:aspect-4/3 max-h-95 w-full bg-[#171717] flex items-center justify-center overflow-hidden">
         {/* HTML5 Video Stream */}
         <video
           ref={videoRef}
@@ -469,7 +469,7 @@ export const CameraQRScanner: React.FC<CameraQRScannerProps> = ({
               <div className="absolute -bottom-1 -right-1 w-6 h-6 border-b-4 border-r-4 border-brand-400 rounded-br-lg" />
 
               {/* Animated laser scanning bar */}
-              <div className="absolute left-0 right-0 h-0.5 bg-linear-to-r from-transparent via-accent to-transparent shadow-[0_0_12px_#38bdf8] animate-[scanLaser_2.2s_ease-in-out_infinite]" />
+              <div className="absolute left-0 right-0 h-0.5 bg-linear-to-r from-transparent via-accent to-transparent shadow-[0_0_12px_#16a34a] animate-[scanLaser_2.2s_ease-in-out_infinite]" />
 
               {/* Center crosshair dot */}
               <div className="absolute inset-0 flex items-center justify-center opacity-30">
@@ -487,17 +487,17 @@ export const CameraQRScanner: React.FC<CameraQRScannerProps> = ({
 
         {/* Successful Scan Feedback Overlay */}
         {scanFeedbackAnimation && scannedResult && (
-          <div className="absolute inset-0 bg-emerald-950/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 z-30 animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center mb-3 shadow-lg shadow-emerald-500/30">
+          <div className="absolute inset-0 bg-green-950/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 z-30 animate-in fade-in zoom-in-95 duration-200">
+            <div className="w-14 h-14 rounded-full bg-green-500 text-white flex items-center justify-center mb-3 shadow-lg shadow-green-500/30">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-green-300">
               Merchant Recognized!
             </span>
             <h4 className="text-lg font-black text-white text-center mt-1">
               {scannedResult.parsed.pn || 'Verified Merchant'}
             </h4>
-            <p className="text-xs font-mono text-emerald-200/90 mt-0.5">
+            <p className="text-xs font-mono text-green-200/90 mt-0.5">
               {scannedResult.parsed.pa}
             </p>
             {scannedResult.parsed.am && scannedResult.parsed.am > 0 && (
@@ -505,7 +505,7 @@ export const CameraQRScanner: React.FC<CameraQRScannerProps> = ({
                 {formatINR(scannedResult.parsed.am)}
               </span>
             )}
-            <p className="text-[11px] text-emerald-300/80 mt-2">
+            <p className="text-[11px] text-green-300/80 mt-2">
               Pre-filling installment breakdown...
             </p>
           </div>

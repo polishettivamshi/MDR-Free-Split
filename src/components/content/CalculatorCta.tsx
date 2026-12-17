@@ -33,7 +33,7 @@ export const CalculatorCta = ({ compact = false }: CalculatorCtaProps) => (
         <ArrowRight className="h-4 w-4" />
       </a>
       <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-4 text-white/40">
-        <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-400" />
+        <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-green-400" />
         No account, no PIN storage. Plans stay in this browser for 7 days.
       </p>
     </div>

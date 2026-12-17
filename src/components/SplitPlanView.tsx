@@ -123,7 +123,7 @@ export const SplitPlanView: React.FC<SplitPlanViewProps> = ({ planId }) => {
         toDataURL(activeLink, {
           width: 480,
           margin: 2,
-          color: { dark: '#111439', light: '#ffffff' }
+          color: { dark: '#171717', light: '#ffffff' }
         })
       )
       .then((url) => {
@@ -279,7 +279,7 @@ export const SplitPlanView: React.FC<SplitPlanViewProps> = ({ planId }) => {
                 className="btn-secondary min-h-11 px-4 text-xs"
                 aria-live="polite"
               >
-                {copied === 'plan' ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+                {copied === 'plan' ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
                 <span>{copied === 'plan' ? 'Copied' : 'Copy plan'}</span>
               </button>
               <a href="/split" className="btn-primary min-h-11 px-4 text-xs">
@@ -369,9 +369,9 @@ export const SplitPlanView: React.FC<SplitPlanViewProps> = ({ planId }) => {
           )}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-line bg-lilac/70 p-4 sm:p-5">
+        <div className="mt-8 rounded-2xl border border-line bg-cream/70 p-4 sm:p-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-green-100 text-green-600">
               <ShieldCheck className="h-4 w-4" />
             </div>
             <div>
@@ -401,21 +401,21 @@ export const SplitPlanView: React.FC<SplitPlanViewProps> = ({ planId }) => {
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-line bg-lilac/60 p-4">
+          <div className="rounded-2xl border border-line bg-cream/60 p-4">
             <h3 className="text-sm font-bold text-ink">Check the payee</h3>
             <p className="mt-1.5 text-xs leading-6 text-muted">
               Before entering your PIN, confirm the merchant name, UPI ID and
               installment amount shown in your UPI app.
             </p>
           </div>
-          <div className="rounded-2xl border border-line bg-lilac/60 p-4">
+          <div className="rounded-2xl border border-line bg-cream/60 p-4">
             <h3 className="text-sm font-bold text-ink">Keep the plan private</h3>
             <p className="mt-1.5 text-xs leading-6 text-muted">
               Plan details are stored locally in this browser. Avoid opening a
               saved plan on a shared or public device.
             </p>
           </div>
-          <div className="rounded-2xl border border-line bg-lilac/60 p-4">
+          <div className="rounded-2xl border border-line bg-cream/60 p-4">
             <h3 className="text-sm font-bold text-ink">No payment confirmation</h3>
             <p className="mt-1.5 text-xs leading-6 text-muted">
               This site does not collect funds, verify that an installment was
@@ -471,7 +471,7 @@ export const SplitPlanView: React.FC<SplitPlanViewProps> = ({ planId }) => {
               <button
                 ref={closeButtonRef}
                 onClick={closeModal}
-                className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-muted-soft transition-colors hover:bg-lilac hover:text-ink"
+                className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-muted-soft transition-colors hover:bg-cream hover:text-ink"
                 aria-label="Close UPI app dialog"
               >
                 <X className="h-5 w-5" />
@@ -525,7 +525,7 @@ export const SplitPlanView: React.FC<SplitPlanViewProps> = ({ planId }) => {
               className="btn-secondary mt-4 min-h-11 w-full text-xs"
               aria-live="polite"
             >
-              {copied === 'link' ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+              {copied === 'link' ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
               <span>{copied === 'link' ? 'UPI link copied' : 'Copy UPI payment link'}</span>
             </button>
 
